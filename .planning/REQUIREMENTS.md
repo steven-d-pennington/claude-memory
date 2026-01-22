@@ -1,7 +1,7 @@
 # Requirements: Claude Memory
 
 **Defined:** 2025-01-22
-**Core Value:** Claude never loses the thread — maintains context across compaction and sessions
+**Core Value:** Claude never loses the thread - maintains context across compaction and sessions
 
 ## v1 Requirements
 
@@ -79,36 +79,36 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| STOR-01 | TBD | Pending |
-| STOR-02 | TBD | Pending |
-| STOR-03 | TBD | Pending |
-| STOR-04 | TBD | Pending |
-| CTXT-01 | TBD | Pending |
-| CTXT-02 | TBD | Pending |
-| CTXT-03 | TBD | Pending |
-| CTXT-04 | TBD | Pending |
-| SCOR-01 | TBD | Pending |
-| SCOR-02 | TBD | Pending |
-| SCOR-03 | TBD | Pending |
-| SCOR-04 | TBD | Pending |
-| MCP-01 | TBD | Pending |
-| MCP-02 | TBD | Pending |
-| MCP-03 | TBD | Pending |
-| MCP-04 | TBD | Pending |
-| MCP-05 | TBD | Pending |
-| MCP-06 | TBD | Pending |
-| MCP-07 | TBD | Pending |
-| MCP-08 | TBD | Pending |
-| MCP-09 | TBD | Pending |
-| MCP-10 | TBD | Pending |
-| MCP-11 | TBD | Pending |
-| SYNC-01 | TBD | Pending |
+| STOR-01 | Phase 1 | Pending |
+| STOR-02 | Phase 1 | Pending |
+| STOR-03 | Phase 2 | Pending |
+| STOR-04 | Phase 2 | Pending |
+| CTXT-01 | Phase 4 | Pending |
+| CTXT-02 | Phase 4 | Pending |
+| CTXT-03 | Phase 4 | Pending |
+| CTXT-04 | Phase 4 | Pending |
+| SCOR-01 | Phase 3 | Pending |
+| SCOR-02 | Phase 3 | Pending |
+| SCOR-03 | Phase 3 | Pending |
+| SCOR-04 | Phase 3 | Pending |
+| MCP-01 | Phase 2 | Pending |
+| MCP-02 | Phase 2 | Pending |
+| MCP-03 | Phase 2 | Pending |
+| MCP-04 | Phase 4 | Pending |
+| MCP-05 | Phase 3 | Pending |
+| MCP-06 | Phase 2 | Pending |
+| MCP-07 | Phase 4 | Pending |
+| MCP-08 | Phase 4 | Pending |
+| MCP-09 | Phase 4 | Pending |
+| MCP-10 | Phase 5 | Pending |
+| MCP-11 | Phase 5 | Pending |
+| SYNC-01 | Phase 5 | Pending |
 
 **Coverage:**
 - v1 requirements: 24 total
-- Mapped to phases: 0
-- Unmapped: 24
+- Mapped to phases: 24
+- Unmapped: 0
 
 ---
 *Requirements defined: 2025-01-22*
-*Last updated: 2025-01-22 after initial definition*
+*Last updated: 2025-01-22 after roadmap creation*
