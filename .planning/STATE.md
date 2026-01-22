@@ -8,30 +8,30 @@
 
 ## Current Position
 
-**Phase:** 1 of 5 (Foundation) - COMPLETE
-**Plan:** 3 of 3 complete
-**Status:** Phase 1 Complete - Ready for Phase 2
-**Last activity:** 2026-01-22 - Completed 01-03-PLAN.md (Embedding Service)
+**Phase:** 2 of 5 (Core Memory Operations)
+**Plan:** 1 of 2 complete
+**Status:** In progress
+**Last activity:** 2026-01-22 - Completed 02-01-PLAN.md (Semantic Search Infrastructure)
 
 **Progress:**
 ```
-Phase 1: [██████████] 100%
-Phase 2: [----------] 0%
+Phase 1: [##########] 100%
+Phase 2: [#####-----] 50%
 Phase 3: [----------] 0%
 Phase 4: [----------] 0%
 Phase 5: [----------] 0%
-Overall: [███-------] ~20%
+Overall: [####------] ~40%
 ```
 
 ## Performance Metrics
 
 | Metric | Value |
 |--------|-------|
-| Plans completed | 3 |
-| Plans attempted | 3 |
+| Plans completed | 4 |
+| Plans attempted | 4 |
 | Success rate | 100% |
 | Total requirements | 24 |
-| Requirements done | 9 |
+| Requirements done | 13 |
 
 ## Accumulated Context
 
@@ -54,6 +54,9 @@ Overall: [███-------] ~20%
 | retrieval_query task type | Optimizes embeddings for search queries (Phase 2) | 01-03 |
 | Lazy initialization in MemoryManager | Allows flexible dependency injection for testing | 01-03 |
 | Embedding regeneration on update | Maintains semantic accuracy when content changes | 01-03 |
+| Cosine distance to similarity conversion | pgvector <=> returns distance, convert to 1-distance for 0-1 scores | 02-01 |
+| min_similarity filtering in Python | Simpler than SQL HAVING clause, consistent threshold behavior | 02-01 |
+| Record access on every recall | Builds frequency and context data for relevance scoring | 02-01 |
 
 ### Architecture Notes
 
@@ -63,6 +66,7 @@ Overall: [███-------] ~20%
 - **Archive threshold:** Memories below 0.1 relevance get archived
 - **Embedding dimension:** 768 (Gemini text-embedding-004)
 - **MemoryManager:** Orchestrates PostgresClient and GeminiEmbeddings
+- **Semantic search:** Cosine similarity via pgvector <=> operator
 
 ### Open TODOs
 
@@ -76,11 +80,11 @@ Overall: [███-------] ~20%
 
 ### Last Session
 
-2026-01-22 - Completed Plan 01-03 (Embedding Service) - Phase 1 Complete
+2026-01-22 - Completed Plan 02-01 (Semantic Search Infrastructure)
 
 ### Resume Prompt
 
-Begin Phase 2 (Recall & Scoring) with Plan 02-01 to add semantic search and relevance scoring.
+Continue Phase 2 with Plan 02-02 to add relevance scoring.
 
 ---
 *State initialized: 2025-01-22*
