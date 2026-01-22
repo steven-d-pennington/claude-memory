@@ -28,9 +28,9 @@ This roadmap delivers a persistent memory system for Claude Code in 5 phases. Th
 **Plans:** 3 plans
 
 Plans:
-- [ ] 01-01-PLAN.md - Project scaffolding, Docker, and configuration
-- [ ] 01-02-PLAN.md - Pydantic models, PostgreSQL client, and database schema
-- [ ] 01-03-PLAN.md - Gemini embeddings and memory manager store operation
+- [x] 01-01-PLAN.md - Project scaffolding, Docker, and configuration
+- [x] 01-02-PLAN.md - Pydantic models, PostgreSQL client, and database schema
+- [x] 01-03-PLAN.md - Gemini embeddings and memory manager store operation
 
 ---
 
@@ -127,7 +127,7 @@ Plans:
 
 | Phase | Goal | Requirements | Status |
 |-------|------|--------------|--------|
-| 1 - Foundation | Database + embeddings operational | STOR-01, STOR-02 | Planned (3 plans) |
+| 1 - Foundation | Database + embeddings operational | STOR-01, STOR-02 | ✓ Complete |
 | 2 - Core Operations | Store, recall, update memories via MCP | STOR-03, STOR-04, MCP-01, MCP-02, MCP-03, MCP-06 | Pending |
 | 3 - Relevance | Intelligent scoring with decay | SCOR-01, SCOR-02, SCOR-03, SCOR-04, MCP-05 | Pending |
 | 4 - Sessions | Context tracking that survives compaction | CTXT-01, CTXT-02, CTXT-03, CTXT-04, MCP-04, MCP-07, MCP-08, MCP-09 | Pending |
@@ -144,3 +144,4 @@ All requirements assigned to exactly one phase.
 ---
 *Roadmap created: 2025-01-22*
 *Phase 1 planned: 2025-01-22*
+*Phase 1 complete: 2026-01-22*

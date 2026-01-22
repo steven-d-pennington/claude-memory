@@ -9,8 +9,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Storage
 
-- [ ] **STOR-01**: User can store a memory with content, content_type, tier, tags, and importance
-- [ ] **STOR-02**: System generates embeddings via Gemini text-embedding-004 (768 dimensions)
+- [x] **STOR-01**: User can store a memory with content, content_type, tier, tags, and importance
+- [x] **STOR-02**: System generates embeddings via Gemini text-embedding-004 (768 dimensions)
 - [ ] **STOR-03**: User can recall memories by semantic similarity search
 - [ ] **STOR-04**: User can update existing memories (content, importance, tags, pin status)
 
@@ -79,8 +79,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| STOR-01 | Phase 1 | Pending |
-| STOR-02 | Phase 1 | Pending |
+| STOR-01 | Phase 1 | Complete |
+| STOR-02 | Phase 1 | Complete |
 | STOR-03 | Phase 2 | Pending |
 | STOR-04 | Phase 2 | Pending |
 | CTXT-01 | Phase 4 | Pending |
@@ -111,4 +111,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2025-01-22*
-*Last updated: 2025-01-22 after roadmap creation*
+*Last updated: 2026-01-22 after Phase 1 completion*
