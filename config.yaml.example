@@ -1,0 +1,44 @@
+# Configuration for Claude Memory MCP Server
+# Copy this file to config.yaml and fill in your values
+
+database:
+  host: localhost
+  port: 5432
+  name: claude_memory
+  user: postgres
+  password: ${POSTGRES_PASSWORD}  # Set via environment variable or replace with actual value
+
+embeddings:
+  provider: gemini
+  model: text-embedding-004
+  api_key: ${GEMINI_API_KEY}  # Set via environment variable or replace with actual value
+  dimensions: 768
+
+scoring:
+  weights:
+    importance: 0.3
+    recency: 0.3
+    frequency: 0.2
+    utility: 0.2
+
+  decay:
+    global_half_life_days: null  # Global memories never decay
+    project_half_life_days: 90   # Project memories: 90-day half-life
+    session_half_life_days: 14   # Session memories: 14-day half-life
+
+  thresholds:
+    archive_below: 0.1           # Archive memories below this relevance
+    min_recall_relevance: 0.2    # Minimum relevance for recall results
+
+maintenance:
+  consolidation_similarity: 0.95  # Similarity threshold for consolidation
+  archive_after_days: 180         # Archive memories older than this
+
+sync:
+  project_file_path: .claude/MEMORY.md  # Where to sync project memories
+  sync_interval_minutes: 60             # How often to sync
+  max_memories_in_file: 20              # Maximum memories in sync file
+
+mcp:
+  server_name: claude-memory
+  version: "0.1.0"
