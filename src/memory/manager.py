@@ -9,6 +9,7 @@ from src.storage.models import (
     Memory,
     MemoryCreate,
     MemoryUpdate,
+    MemorySearchResult,
     Project,
     Session,
     ContentType,
@@ -204,6 +205,73 @@ class MemoryManager:
             True if deleted, False if not found.
         """
         return await self.db.delete_memory(memory_id)
+
+    async def recall(
+        self,
+        query: str,
+        limit: int = 10,
+        min_similarity: float = 0.5,
+        project_path: Optional[str] = None,
+        tier: Optional[str] = None,
+        content_type: Optional[str] = None,
+        include_archived: bool = False,
+    ) -> list[MemorySearchResult]:
+        """Recall memories semantically similar to a natural language query.
+
+        Args:
+            query: Natural language search query.
+            limit: Maximum number of results to return.
+            min_similarity: Minimum similarity threshold (0.0-1.0).
+            project_path: Optional filter by project path.
+            tier: Optional filter by tier (global, project, session).
+            content_type: Optional filter by content type.
+            include_archived: Whether to include archived memories.
+
+        Returns:
+            List of MemorySearchResult ordered by similarity (highest first).
+        """
+        # Get project_id if path provided
+        project_id = None
+        if project_path:
+            project = await self.db.get_or_create_project(project_path)
+            project_id = project.id
+
+        # Generate query embedding using retrieval_query task type
+        query_embedding = self.embeddings.embed_query(query)
+
+        # Search for similar memories
+        results = await self.db.search_similar(
+            embedding=query_embedding,
+            limit=limit,
+            min_similarity=min_similarity,
+            project_id=project_id,
+            tier=tier,
+            content_type=content_type,
+            include_archived=include_archived,
+        )
+
+        # Record access for each retrieved memory
+        for result in results:
+            await self.db.record_access(
+                memory_id=result.memory.id,
+                context=query,
+                similarity_score=result.similarity,
+            )
+
+        return results
+
+    async def archive(self, memory_id: UUID) -> Optional[Memory]:
+        """Archive a memory by ID.
+
+        Archived memories are excluded from search results by default.
+
+        Args:
+            memory_id: The memory's UUID.
+
+        Returns:
+            The archived Memory object if found, None otherwise.
+        """
+        return await self.db.update_memory(memory_id, MemoryUpdate(is_archived=True))
 
     # Project operations
 
