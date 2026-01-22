@@ -8,30 +8,30 @@
 
 ## Current Position
 
-**Phase:** 2 of 5 (Core Memory Operations)
-**Plan:** 1 of 2 complete
-**Status:** In progress
-**Last activity:** 2026-01-22 - Completed 02-01-PLAN.md (Semantic Search Infrastructure)
+**Phase:** 2 of 5 (Core Memory Operations) - COMPLETE
+**Plan:** 2 of 2 complete
+**Status:** Phase complete
+**Last activity:** 2026-01-22 - Completed 02-02-PLAN.md (FastMCP Server)
 
 **Progress:**
 ```
 Phase 1: [##########] 100%
-Phase 2: [#####-----] 50%
+Phase 2: [##########] 100%
 Phase 3: [----------] 0%
 Phase 4: [----------] 0%
 Phase 5: [----------] 0%
-Overall: [####------] ~40%
+Overall: [#####-----] ~50%
 ```
 
 ## Performance Metrics
 
 | Metric | Value |
 |--------|-------|
-| Plans completed | 4 |
-| Plans attempted | 4 |
+| Plans completed | 5 |
+| Plans attempted | 5 |
 | Success rate | 100% |
 | Total requirements | 24 |
-| Requirements done | 13 |
+| Requirements done | 18 |
 
 ## Accumulated Context
 
@@ -57,6 +57,8 @@ Overall: [####------] ~40%
 | Cosine distance to similarity conversion | pgvector <=> returns distance, convert to 1-distance for 0-1 scores | 02-01 |
 | min_similarity filtering in Python | Simpler than SQL HAVING clause, consistent threshold behavior | 02-01 |
 | Record access on every recall | Builds frequency and context data for relevance scoring | 02-01 |
+| Lifespan context manager for FastMCP | FastMCP 2.x uses lifespan parameter, not on_startup/on_shutdown decorators | 02-02 |
+| Convert enum values to strings in tool returns | MCP tools return JSON-serializable dicts | 02-02 |
 
 ### Architecture Notes
 
@@ -67,6 +69,7 @@ Overall: [####------] ~40%
 - **Embedding dimension:** 768 (Gemini text-embedding-004)
 - **MemoryManager:** Orchestrates PostgresClient and GeminiEmbeddings
 - **Semantic search:** Cosine similarity via pgvector <=> operator
+- **MCP Server:** FastMCP with 4 tools (store_memory, recall_memories, update_memory, archive_memory)
 
 ### Open TODOs
 
@@ -80,11 +83,11 @@ Overall: [####------] ~40%
 
 ### Last Session
 
-2026-01-22 - Completed Plan 02-01 (Semantic Search Infrastructure)
+2026-01-22 - Completed Plan 02-02 (FastMCP Server)
 
 ### Resume Prompt
 
-Continue Phase 2 with Plan 02-02 to add relevance scoring.
+Phase 2 complete. Continue to Phase 3 (Memory Lifecycle) for session management, relevance scoring, and decay/archival.
 
 ---
 *State initialized: 2025-01-22*
