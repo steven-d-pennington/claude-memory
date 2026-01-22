@@ -14,7 +14,7 @@ from psycopg_pool import AsyncConnectionPool
 import yaml
 
 from src.storage.models import (
-    Memory, MemoryCreate, MemoryUpdate,
+    Memory, MemoryCreate, MemoryUpdate, MemorySearchResult,
     Project, ProjectCreate,
     Session, SessionCreate,
 )
@@ -212,6 +212,81 @@ class PostgresClient:
                     """,
                     (memory_id, context, was_useful, similarity_score),
                 )
+
+    async def search_similar(
+        self,
+        embedding: list[float],
+        limit: int = 10,
+        min_similarity: float = 0.0,
+        project_id: Optional[UUID] = None,
+        tier: Optional[str] = None,
+        content_type: Optional[str] = None,
+        include_archived: bool = False,
+    ) -> list[MemorySearchResult]:
+        """Search for memories similar to the given embedding using cosine similarity.
+
+        Args:
+            embedding: Query embedding vector (768 dimensions).
+            limit: Maximum number of results to return.
+            min_similarity: Minimum similarity threshold (0.0-1.0).
+            project_id: Optional filter by project.
+            tier: Optional filter by tier (global, project, session).
+            content_type: Optional filter by content type.
+            include_archived: Whether to include archived memories.
+
+        Returns:
+            List of MemorySearchResult ordered by similarity (highest first).
+        """
+        async with self.get_connection() as conn:
+            async with conn.cursor(row_factory=dict_row) as cur:
+                # Build WHERE clause conditions
+                conditions = []
+                params: dict = {
+                    "query_embedding": embedding,
+                    "limit": limit,
+                }
+
+                if not include_archived:
+                    conditions.append("NOT is_archived")
+
+                if project_id is not None:
+                    conditions.append("project_id = %(project_id)s")
+                    params["project_id"] = project_id
+
+                if tier is not None:
+                    conditions.append("tier = %(tier)s")
+                    params["tier"] = tier
+
+                if content_type is not None:
+                    conditions.append("content_type = %(content_type)s")
+                    params["content_type"] = content_type
+
+                where_clause = " AND ".join(conditions) if conditions else "TRUE"
+
+                # Use pgvector's <=> operator for cosine distance
+                # Convert to similarity: 1 - distance
+                await cur.execute(
+                    f"""
+                    SELECT *, 1 - (embedding <=> %(query_embedding)s) as similarity
+                    FROM memories
+                    WHERE {where_clause}
+                    ORDER BY similarity DESC
+                    LIMIT %(limit)s
+                    """,
+                    params,
+                )
+
+                rows = await cur.fetchall()
+
+                # Filter by min_similarity in Python and build results
+                results = []
+                for row in rows:
+                    similarity = row.pop("similarity")
+                    if similarity >= min_similarity:
+                        memory = Memory(**row)
+                        results.append(MemorySearchResult(memory=memory, similarity=similarity))
+
+                return results
 
     # Project operations
 

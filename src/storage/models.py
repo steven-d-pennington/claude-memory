@@ -153,3 +153,9 @@ class MemoryAccessLog(BaseModel):
 
     class Config:
         from_attributes = True
+
+
+class MemorySearchResult(BaseModel):
+    """Result from semantic memory search."""
+    memory: Memory
+    similarity: float
