@@ -9,29 +9,29 @@
 ## Current Position
 
 **Phase:** 1 of 5 (Foundation)
-**Plan:** 1 of 3 complete
+**Plan:** 2 of 3 complete
 **Status:** In progress
-**Last activity:** 2026-01-22 - Completed 01-01-PLAN.md (Project Infrastructure)
+**Last activity:** 2026-01-22 - Completed 01-02-PLAN.md (Database Schema)
 
 **Progress:**
 ```
-Phase 1: [███-------] 33%
+Phase 1: [██████----] 67%
 Phase 2: [----------] 0%
 Phase 3: [----------] 0%
 Phase 4: [----------] 0%
 Phase 5: [----------] 0%
-Overall: [█---------] ~7%
+Overall: [██--------] ~13%
 ```
 
 ## Performance Metrics
 
 | Metric | Value |
 |--------|-------|
-| Plans completed | 1 |
-| Plans attempted | 1 |
+| Plans completed | 2 |
+| Plans attempted | 2 |
 | Success rate | 100% |
 | Total requirements | 24 |
-| Requirements done | 4 |
+| Requirements done | 7 |
 
 ## Accumulated Context
 
@@ -47,6 +47,9 @@ Overall: [█---------] ~7%
 | pgvector/pgvector:pg16 | Official image with vector extension pre-installed | 01-01 |
 | psycopg[binary]>=3.1.0 | Modern async-capable PostgreSQL adapter (not psycopg2) | 01-01 |
 | ${VAR} syntax in config | Keeps secrets out of version control | 01-01 |
+| DEFAULT_IMPORTANCE by ContentType | Automatic importance assignment (decision: 0.8, problem: 0.7, etc.) | 01-02 |
+| register_vector_async | Async pgvector registration for connection pool compatibility | 01-02 |
+| WindowsSelectorEventLoopPolicy | psycopg3 requires selector event loop on Windows | 01-02 |
 
 ### Architecture Notes
 
@@ -67,11 +70,11 @@ Overall: [█---------] ~7%
 
 ### Last Session
 
-2026-01-22 - Completed Plan 01-01 (Project Infrastructure)
+2026-01-22 - Completed Plan 01-02 (Database Schema)
 
 ### Resume Prompt
 
-Continue with Plan 01-02 (Database Schema) or execute remaining Phase 1 plans.
+Continue with Plan 01-03 (Embedding Service) to complete Phase 1 Foundation.
 
 ---
 *State initialized: 2025-01-22*
