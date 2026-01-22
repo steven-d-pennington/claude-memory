@@ -11,8 +11,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **STOR-01**: User can store a memory with content, content_type, tier, tags, and importance
 - [x] **STOR-02**: System generates embeddings via Gemini text-embedding-004 (768 dimensions)
-- [ ] **STOR-03**: User can recall memories by semantic similarity search
-- [ ] **STOR-04**: User can update existing memories (content, importance, tags, pin status)
+- [x] **STOR-03**: User can recall memories by semantic similarity search
+- [x] **STOR-04**: User can update existing memories (content, importance, tags, pin status)
 
 ### Context Tracking
 
@@ -30,12 +30,12 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### MCP Server
 
-- [ ] **MCP-01**: Implement store_memory tool
-- [ ] **MCP-02**: Implement recall_memories tool
-- [ ] **MCP-03**: Implement update_memory tool
+- [x] **MCP-01**: Implement store_memory tool
+- [x] **MCP-02**: Implement recall_memories tool
+- [x] **MCP-03**: Implement update_memory tool
 - [ ] **MCP-04**: Implement get_project_context tool
 - [ ] **MCP-05**: Implement mark_useful tool
-- [ ] **MCP-06**: Implement archive_memory tool
+- [x] **MCP-06**: Implement archive_memory tool
 - [ ] **MCP-07**: Implement start_session tool
 - [ ] **MCP-08**: Implement end_session tool
 - [ ] **MCP-09**: Implement get_session_summary tool
@@ -81,8 +81,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 |-------------|-------|--------|
 | STOR-01 | Phase 1 | Complete |
 | STOR-02 | Phase 1 | Complete |
-| STOR-03 | Phase 2 | Pending |
-| STOR-04 | Phase 2 | Pending |
+| STOR-03 | Phase 2 | Complete |
+| STOR-04 | Phase 2 | Complete |
 | CTXT-01 | Phase 4 | Pending |
 | CTXT-02 | Phase 4 | Pending |
 | CTXT-03 | Phase 4 | Pending |
@@ -91,12 +91,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SCOR-02 | Phase 3 | Pending |
 | SCOR-03 | Phase 3 | Pending |
 | SCOR-04 | Phase 3 | Pending |
-| MCP-01 | Phase 2 | Pending |
-| MCP-02 | Phase 2 | Pending |
-| MCP-03 | Phase 2 | Pending |
+| MCP-01 | Phase 2 | Complete |
+| MCP-02 | Phase 2 | Complete |
+| MCP-03 | Phase 2 | Complete |
 | MCP-04 | Phase 4 | Pending |
 | MCP-05 | Phase 3 | Pending |
-| MCP-06 | Phase 2 | Pending |
+| MCP-06 | Phase 2 | Complete |
 | MCP-07 | Phase 4 | Pending |
 | MCP-08 | Phase 4 | Pending |
 | MCP-09 | Phase 4 | Pending |
@@ -111,4 +111,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2025-01-22*
-*Last updated: 2026-01-22 after Phase 1 completion*
+*Last updated: 2026-01-22 after Phase 2 completion*
